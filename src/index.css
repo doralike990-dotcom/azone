@@ -1,0 +1,217 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --magma-coral: #e96559;
+  --magma-crimson: #bc2c5d;
+  --magma-plum: #36113c;
+  --magma-obsidian: #0a0614;
+  --magma-lavender: #8780a9;
+
+  /* Light Mode Twilight-Dawn Scenery Palette */
+  --hero-peak-top: #ffd6b0;
+  --hero-peak-mid: #f28a7e;
+  --hero-peak-base: #b86a9c;
+  --hero-peak-shade: #8b4c84;
+  --hero-ridge-back-top: #d7b9eb;
+  --hero-ridge-back-bot: #b993d6;
+  --hero-ridge-mid-top: #9d75bf;
+  --hero-ridge-mid-bot: #7d56a3;
+  --hero-lake-start: #d2b6ea;
+  --hero-lake-mid: #ef9cb4;
+  --hero-lake-end: #f6b8a2;
+  --hero-lake-shadow: #c2a2df;
+  --hero-base: #f4eefb;
+  --hero-cloud: #ffffff;
+  --hero-bird: #582a6b;
+  --hero-star: #bc2c5d;
+}
+
+.dark {
+  /* Dark Mode Deep Twilight Scenery Palette */
+  --hero-peak-top: #fad29b;
+  --hero-peak-mid: #e96559;
+  --hero-peak-base: #5b2464;
+  --hero-peak-shade: #4b2154;
+  --hero-ridge-back-top: #7c4b86;
+  --hero-ridge-back-bot: #26123f;
+  --hero-ridge-mid-top: #43286a;
+  --hero-ridge-mid-bot: #1b0e33;
+  --hero-lake-start: #261547;
+  --hero-lake-mid: #9e4a7d;
+  --hero-lake-end: #e98672;
+  --hero-lake-shadow: #130824;
+  --hero-base: #140926;
+  --hero-cloud: #f7d7e2;
+  --hero-bird: #fff6ec;
+  --hero-star: #fad29b;
+}
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  }
+
+  h1, h2, .font-editorial {
+    font-family: 'Cinzel', Georgia, serif;
+  }
+
+  h3, .font-heading {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  code, kbd, samp, pre, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-feature-settings: "tnum";
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes magmaFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes magmaAuraDriftA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(32px, -18px, 0) scale(1.08);
+  }
+}
+
+@keyframes magmaAuraDriftB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-28px, 20px, 0) scale(1.07);
+  }
+}
+
+@keyframes magmaCloudDrift {
+  0%, 100% {
+    transform: translate3d(-12px, 0, 0);
+  }
+  50% {
+    transform: translate3d(42px, -4px, 0);
+  }
+}
+
+@keyframes magmaCloudDriftReverse {
+  0%, 100% {
+    transform: translate3d(16px, 0, 0);
+  }
+  50% {
+    transform: translate3d(-34px, 4px, 0);
+  }
+}
+
+@keyframes magmaBirdGlide {
+  0%, 100% {
+    transform: translate3d(-10px, 4px, 0);
+  }
+  50% {
+    transform: translate3d(34px, -10px, 0);
+  }
+}
+
+@keyframes magmaTwinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes magmaRipple {
+  0%, 100% {
+    transform: translate3d(-14px, 0, 0);
+  }
+  50% {
+    transform: translate3d(18px, 0, 0);
+  }
+}
+
+@keyframes magmaPulseRing {
+  0%, 100% {
+    transform: scale(0.92);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.14);
+    opacity: 0.14;
+  }
+}
+
+@keyframes magmaShimmerSweep {
+  0% {
+    transform: translate3d(-130%, 0, 0) skewX(-18deg);
+  }
+  45%, 100% {
+    transform: translate3d(240%, 0, 0) skewX(-18deg);
+  }
+}
+
+.animate-magma-float {
+  animation: magmaFloat 3.6s ease-in-out infinite;
+}
+
+.animate-magma-aura-a {
+  animation: magmaAuraDriftA 12s ease-in-out infinite;
+}
+
+.animate-magma-aura-b {
+  animation: magmaAuraDriftB 15s ease-in-out infinite;
+}
+
+.animate-magma-cloud {
+  animation: magmaCloudDrift 11s ease-in-out infinite;
+}
+
+.animate-magma-cloud-reverse {
+  animation: magmaCloudDriftReverse 14s ease-in-out infinite;
+}
+
+.animate-magma-birds {
+  animation: magmaBirdGlide 7.5s ease-in-out infinite;
+}
+
+.animate-magma-twinkle {
+  animation: magmaTwinkle 3.2s ease-in-out infinite;
+}
+
+.animate-magma-ripple {
+  animation: magmaRipple 6s ease-in-out infinite;
+}
+
+.animate-magma-ring {
+  animation: magmaPulseRing 3.4s ease-in-out infinite;
+}
+
+.animate-magma-shimmer {
+  animation: magmaShimmerSweep 3.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-magma-float,
+  .animate-magma-aura-a,
+  .animate-magma-aura-b,
+  .animate-magma-cloud,
+  .animate-magma-cloud-reverse,
+  .animate-magma-birds,
+  .animate-magma-twinkle,
+  .animate-magma-ripple,
+  .animate-magma-ring,
+  .animate-magma-shimmer {
+    animation: none !important;
+  }
+}

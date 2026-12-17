@@ -1,0 +1,199 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 64 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Validation Blueprint: Aspiration
+    function isValidAspiration(data) {
+      return data.keys().hasAll([
+        'id',
+        'title',
+        'description',
+        'category',
+        'commission',
+        'urgency',
+        'authorName',
+        'authorClass',
+        'isAnonymous',
+        'isPublic',
+        'createdAt',
+        'status',
+        'upvotes',
+        'comments',
+        'officialResponses',
+        'timeline'
+      ])
+      && data.keys().hasOnly([
+        'id',
+        'title',
+        'description',
+        'category',
+        'commission',
+        'location',
+        'urgency',
+        'proposedSolution',
+        'authorName',
+        'authorClass',
+        'isAnonymous',
+        'isPublic',
+        'createdAt',
+        'status',
+        'upvotes',
+        'comments',
+        'officialResponses',
+        'timeline'
+      ])
+      && isValidId(data.id)
+      && data.title is string && data.title.size() >= 1 && data.title.size() <= 200
+      && data.description is string && data.description.size() >= 1 && data.description.size() <= 4000
+      && data.category is string && data.category.size() >= 1 && data.category.size() <= 100
+      && data.commission is string && data.commission.size() >= 1 && data.commission.size() <= 100
+      && (!('location' in data) || (data.location is string && data.location.size() <= 150))
+      && data.urgency is string && data.urgency in ['rendah', 'sedang', 'mendesak']
+      && (!('proposedSolution' in data) || (data.proposedSolution is string && data.proposedSolution.size() <= 2000))
+      && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 100
+      && data.authorClass is string && data.authorClass.size() >= 1 && data.authorClass.size() <= 60
+      && data.isAnonymous is bool
+      && data.isPublic is bool && data.isPublic == true
+      && data.createdAt is string && data.createdAt.size() >= 10 && data.createdAt.size() <= 64
+      && data.status is string && data.status in ['baru', 'diverifikasi', 'tindak_lanjut', 'ditolak']
+      && data.upvotes is int && data.upvotes >= 0
+      && data.comments is list && data.comments.size() <= 200 && (data.comments.size() == 0 || data.comments[0] is map)
+      && data.officialResponses is list && data.officialResponses.size() <= 50 && (data.officialResponses.size() == 0 || data.officialResponses[0] is map)
+      && data.timeline is list && data.timeline.size() <= 50 && (data.timeline.size() == 0 || data.timeline[0] is map);
+    }
+
+    // Validation Blueprint: Poll
+    function isValidPoll(data) {
+      return data.keys().hasAll([
+        'id',
+        'title',
+        'description',
+        'category',
+        'commission',
+        'endDate',
+        'totalVotes',
+        'options',
+        'isPublic',
+        'createdAt'
+      ])
+      && data.keys().hasOnly([
+        'id',
+        'title',
+        'description',
+        'category',
+        'commission',
+        'endDate',
+        'totalVotes',
+        'options',
+        'isPublic',
+        'createdAt'
+      ])
+      && isValidId(data.id)
+      && data.title is string && data.title.size() >= 1 && data.title.size() <= 200
+      && data.description is string && data.description.size() >= 1 && data.description.size() <= 2000
+      && data.category is string && data.category.size() >= 1 && data.category.size() <= 100
+      && data.commission is string && data.commission.size() >= 1 && data.commission.size() <= 100
+      && data.endDate is string && data.endDate.size() >= 1 && data.endDate.size() <= 60
+      && data.totalVotes is int && data.totalVotes >= 0
+      && data.options is list && data.options.size() >= 2 && data.options.size() <= 10 && data.options[0] is map
+      && data.isPublic is bool && data.isPublic == true
+      && data.createdAt is string && data.createdAt.size() >= 10 && data.createdAt.size() <= 64;
+    }
+
+    // Validation Blueprint: SiteSettings
+    function isValidSiteSettings(data) {
+      return data.keys().hasAll(['isWebsiteOpen', 'updatedAt'])
+        && data.keys().hasOnly(['isWebsiteOpen', 'updatedAt', 'antiBuzzerMode'])
+        && data.isWebsiteOpen is bool
+        && (!('antiBuzzerMode' in data) || (data.antiBuzzerMode is string && data.antiBuzzerMode in ['normal', 'ketat']))
+        && data.updatedAt is string && data.updatedAt.size() >= 10 && data.updatedAt.size() <= 64;
+    }
+
+    // Aspirations Collection
+    match /aspirations/{aspirationId} {
+      allow get: if isValidId(aspirationId) && resource.data.isPublic == true;
+      allow list: if resource.data.isPublic == true;
+
+      allow create: if isValidId(aspirationId)
+        && isValidAspiration(incoming())
+        && incoming().id == aspirationId
+        && incoming().title.size() >= 5
+        && incoming().description.size() >= 15
+        && incoming().status == 'baru'
+        && incoming().upvotes == 1
+        && incoming().comments.size() == 0
+        && incoming().officialResponses.size() == 0;
+
+      allow update: if isValidId(aspirationId)
+        && isValidAspiration(incoming())
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && incoming().isPublic == existing().isPublic
+        && (
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['upvotes'])
+            && incoming().upvotes is int
+            && (incoming().upvotes == existing().upvotes + 1 || (existing().upvotes > 0 && incoming().upvotes == existing().upvotes - 1))
+          )
+          || (
+            incoming().diff(existing()).affectedKeys().hasOnly(['comments'])
+            && incoming().comments is list
+            && incoming().comments.size() == existing().comments.size() + 1
+            && incoming().comments.size() <= 200
+          )
+          || incoming().diff(existing()).affectedKeys().hasOnly(['status'])
+          || incoming().diff(existing()).affectedKeys().hasOnly(['officialResponses'])
+          || incoming().diff(existing()).affectedKeys().hasOnly(['timeline'])
+        );
+
+      allow delete: if isValidId(aspirationId) && resource.data.isPublic == true;
+    }
+
+    // Polls Collection
+    match /polls/{pollId} {
+      allow get: if isValidId(pollId) && resource.data.isPublic == true;
+      allow list: if resource.data.isPublic == true;
+
+      allow create: if isValidId(pollId)
+        && isValidPoll(incoming())
+        && incoming().id == pollId;
+
+      allow update: if isValidId(pollId)
+        && isValidPoll(incoming())
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && incoming().isPublic == existing().isPublic
+        && incoming().diff(existing()).affectedKeys().hasOnly(['options', 'totalVotes'])
+        && incoming().options.size() == existing().options.size()
+        && incoming().totalVotes >= existing().totalVotes
+        && incoming().totalVotes <= existing().totalVotes + 1;
+
+      allow delete: if isValidId(pollId) && resource.data.isPublic == true;
+    }
+
+    // Site Settings Document ('site')
+    match /settings/{settingId} {
+      allow get: if settingId == 'site';
+      allow create, update: if settingId == 'site' && isValidSiteSettings(incoming());
+      allow delete: if false;
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "AZONE - Zona Aspirasi Siswa SMA Negeri 3 Surabaya",
+  "description": "Portal resmi penampung aspirasi, keluhan, saran, dan ide kreatif siswa yang dikelola secara transparan oleh MPK SMA Negeri 3 Surabaya.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

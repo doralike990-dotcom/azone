@@ -1,0 +1,236 @@
+{
+  "entities": {
+    "Aspiration": {
+      "title": "Aspiration",
+      "description": "Aspirasi atau saran siswa SMA Negeri 3 Surabaya yang dikirim melalui portal AZONE.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "ID unik dokumen aspirasi.",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Pokok atau judul saran siswa.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "description": "Isi lengkap saran atau aspirasi siswa.",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "category": {
+          "type": "string",
+          "description": "Kategori saran siswa.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "commission": {
+          "type": "string",
+          "description": "Komisi MPK terkait.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "location": {
+          "type": "string",
+          "description": "Lokasi sekolah terkait.",
+          "maxLength": 150
+        },
+        "urgency": {
+          "type": "string",
+          "description": "Tingkat urgensi aspirasi.",
+          "enum": ["rendah", "sedang", "mendesak"]
+        },
+        "proposedSolution": {
+          "type": "string",
+          "description": "Usulan solusi opsional dari siswa.",
+          "maxLength": 2000
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Nama pengirim atau Anonim.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "authorClass": {
+          "type": "string",
+          "description": "Kelas pengirim atau Dirahasiakan.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "isAnonymous": {
+          "type": "boolean",
+          "description": "Menandakan apakah pengirim memilih anonim."
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Menandakan aspirasi dapat dibaca di daftar saran publik dan panel pengurus."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembuatan saran dalam format ISO.",
+          "minLength": 10,
+          "maxLength": 64
+        },
+        "status": {
+          "type": "string",
+          "description": "Status penanganan aspirasi oleh pengurus MPK.",
+          "enum": ["baru", "diverifikasi", "tindak_lanjut", "ditolak"]
+        },
+        "upvotes": {
+          "type": "integer",
+          "description": "Jumlah dukungan suara siswa."
+        },
+        "comments": {
+          "type": "array",
+          "description": "Daftar komentar diskusi siswa pada aspirasi."
+        },
+        "officialResponses": {
+          "type": "array",
+          "description": "Daftar tanggapan resmi dari pengurus MPK."
+        },
+        "timeline": {
+          "type": "array",
+          "description": "Riwayat pencatatan aspirasi."
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "category",
+        "commission",
+        "urgency",
+        "authorName",
+        "authorClass",
+        "isAnonymous",
+        "isPublic",
+        "createdAt",
+        "status",
+        "upvotes",
+        "comments",
+        "officialResponses",
+        "timeline"
+      ]
+    },
+    "Poll": {
+      "title": "Poll",
+      "description": "Poling suara siswa yang dibuat oleh pengurus MPK SMA Negeri 3 Surabaya.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "ID unik poling.",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Pertanyaan atau judul poling.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "description": "Penjelasan singkat poling.",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "category": {
+          "type": "string",
+          "description": "Kategori poling.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "commission": {
+          "type": "string",
+          "description": "Penyelenggara poling.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "endDate": {
+          "type": "string",
+          "description": "Batas waktu poling.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "totalVotes": {
+          "type": "integer",
+          "description": "Total suara masuk pada poling."
+        },
+        "options": {
+          "type": "array",
+          "description": "Daftar pilihan jawaban dan jumlah suaranya."
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Menandakan poling aktif tampil untuk siswa."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembuatan poling.",
+          "minLength": 10,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "category",
+        "commission",
+        "endDate",
+        "totalVotes",
+        "options",
+        "isPublic",
+        "createdAt"
+      ]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Pengaturan status Online/Offline kotak saran website AZONE.",
+      "type": "object",
+      "properties": {
+        "isWebsiteOpen": {
+          "type": "boolean",
+          "description": "Menentukan apakah kotak saran sedang ONLINE (dibuka) atau OFFLINE (ditutup)."
+        },
+        "antiBuzzerMode": {
+          "type": "string",
+          "description": "Level proteksi sistem anti-buzzer portal (normal atau ketat).",
+          "enum": ["normal", "ketat"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembaruan status terakhir.",
+          "minLength": 10,
+          "maxLength": 64
+        }
+      },
+      "required": ["isWebsiteOpen", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/aspirations/{aspirationId}": {
+      "schema": { "$ref": "#/entities/Aspiration" },
+      "description": "Koleksi publik aspirasi dan saran siswa yang tampil di daftar saran dan panel pengurus MPK."
+    },
+    "/polls/{pollId}": {
+      "schema": { "$ref": "#/entities/Poll" },
+      "description": "Koleksi jajak pendapat siswa yang dikelola oleh pengurus MPK."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Dokumen pengaturan global status layanan website (dokumen 'site')."
+    }
+  }
+}
